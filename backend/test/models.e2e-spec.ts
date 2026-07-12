@@ -57,14 +57,17 @@ describe('ModelsController (e2e)', () => {
 
     beforeAll(async () => {
       dbPath = path.join(os.tmpdir(), `test-models-seeded-${Date.now()}.db`);
-      createDb(dbPath, `
+      createDb(
+        dbPath,
+        `
         INSERT INTO usage_records (timestamp, provider, model, input_tokens, output_tokens, input_cost, output_cost, total_cost)
         VALUES ('2024-01-01T00:00:00Z', 'deepseek', 'deepseek-v4', 100, 50, 0.01, 0.02, 0.03);
         INSERT INTO usage_records (timestamp, provider, model, input_tokens, output_tokens, input_cost, output_cost, total_cost)
         VALUES ('2024-01-01T01:00:00Z', 'deepseek', 'deepseek-v4', 200, 100, 0.02, 0.04, 0.06);
         INSERT INTO usage_records (timestamp, provider, model, input_tokens, output_tokens, input_cost, output_cost, total_cost)
         VALUES ('2024-01-01T02:00:00Z', 'openai', 'gpt-4', 50, 25, 0.005, 0.01, 0.015);
-      `);
+      `,
+      );
       app = await createApp(dbPath);
     });
 
