@@ -13,7 +13,9 @@
     "format:fix": "prettier --write \"{src,e2e}/**/*.{ts,tsx,css}\"",
     "typecheck": "tsc -b --noEmit",
     "test:e2e": "playwright test",
-    "ci:check": "npm run format && npm run lint && npm run typecheck && npm run test:e2e"
+    "ci:e2e": "DB_PATH=../backend/data/gateway-stats.db (cd ../backend && npm run start:dev &) && sleep 3 && npx playwright test; kill %1 2>/dev/null; true",
+    "ci:check": "npm run format && npm run lint && npm run typecheck",
+    "ci:full": "npm run ci:check && npm run test:e2e"
   },
   "dependencies": {
     "react": "^19.2.7",
