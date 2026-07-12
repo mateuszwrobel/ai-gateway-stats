@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
 echo "=== Seeding database ==="
-(cd "$ROOT_DIR/backend" && DB_PATH="$ROOT_DIR/backend/data/gateway-stats.db" npx ts-node scripts/seed.ts)
+(cd "$ROOT_DIR/backend" && rm -f data/gateway-stats.db && DB_PATH="$ROOT_DIR/backend/data/gateway-stats.db" npx ts-node scripts/seed.ts)
 
 echo "=== Starting backend (port 3000) ==="
 (cd "$ROOT_DIR/backend" && npm run start:dev) &
