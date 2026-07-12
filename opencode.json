@@ -1,0 +1,154 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "gateway/deepseek-v4-pro",
+  "small_model": "gateway/deepseek-v4-flash",
+  "default_agent": "coder",
+  "agent": {
+    "coder": {
+      "description": "Primary coding agent for ai-gateway-stats.",
+      "mode": "primary",
+      "model": "gateway/deepseek-v4-pro"
+    },
+    "thinker": {
+      "description": "Reasoning agent for complex analysis.",
+      "mode": "subagent",
+      "model": "llm-host-vibe-thinker/vibe-thinker-3b"
+    }
+  },
+  "provider": {
+    "gateway": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "AI Gateway (local:8080)",
+      "options": {
+        "baseURL": "http://localhost:8080/v1",
+        "apiKey": "local"
+      },
+      "models": {
+        "deepseek-reasoner": {
+          "name": "deepseek-reasoner via Gateway",
+          "limit": { "context": 131072, "output": 8192 }
+        },
+        "deepseek-v4-flash": {
+          "name": "deepseek-v4-flash via Gateway",
+          "limit": { "context": 131072, "output": 8192 }
+        },
+        "deepseek-v4-flash-free": {
+          "name": "deepseek-v4-flash-free via Gateway",
+          "limit": { "context": 131072, "output": 8192 }
+        },
+        "deepseek-v4-pro": {
+          "name": "deepseek-v4-pro via Gateway",
+          "limit": { "context": 131072, "output": 8192 }
+        },
+        "glm-5": {
+          "name": "glm-5 via Gateway",
+          "limit": { "context": 131072, "output": 8192 }
+        },
+        "glm-5.1": {
+          "name": "glm-5.1 via Gateway",
+          "limit": { "context": 131072, "output": 8192 }
+        },
+        "glm-5.2": {
+          "name": "glm-5.2 via Gateway",
+          "limit": { "context": 131072, "output": 8192 }
+        },
+        "gpt-5.3-codex": {
+          "name": "gpt-5.3-codex via Gateway",
+          "limit": { "context": 131072, "output": 8192 }
+        },
+        "gpt-5.3-codex-spark": {
+          "name": "gpt-5.3-codex-spark via Gateway",
+          "limit": { "context": 131072, "output": 8192 }
+        },
+        "gpt-5.4": {
+          "name": "gpt-5.4 via Gateway",
+          "limit": { "context": 131072, "output": 8192 }
+        },
+        "grok-build-0.1": {
+          "name": "grok-build-0.1 via Gateway",
+          "limit": { "context": 131072, "output": 8192 }
+        },
+        "kimi-k2.5": {
+          "name": "kimi-k2.5 via Gateway",
+          "limit": { "context": 131072, "output": 8192 }
+        },
+        "kimi-k2.6": {
+          "name": "kimi-k2.6 via Gateway",
+          "limit": { "context": 131072, "output": 8192 }
+        },
+        "mimo-v2.5-free": {
+          "name": "mimo-v2.5-free via Gateway",
+          "limit": { "context": 131072, "output": 8192 }
+        },
+        "minimax-m2.5": {
+          "name": "minimax-m2.5 via Gateway",
+          "limit": { "context": 131072, "output": 8192 }
+        },
+        "minimax-m2.7": {
+          "name": "minimax-m2.7 via Gateway",
+          "limit": { "context": 131072, "output": 8192 }
+        },
+        "minimax-m3-free": {
+          "name": "minimax-m3-free via Gateway",
+          "limit": { "context": 131072, "output": 8192 }
+        },
+        "qwen3.5-plus": {
+          "name": "qwen3.5-plus via Gateway",
+          "limit": { "context": 131072, "output": 8192 }
+        },
+        "qwen3.6-plus": {
+          "name": "qwen3.6-plus via Gateway",
+          "limit": { "context": 131072, "output": 8192 }
+        },
+        "vibe-thinker": {
+          "name": "vibe-thinker via Gateway",
+          "limit": { "context": 131072, "output": 8192 }
+        }
+      }
+    },
+    "llm-host": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Strix Halo Gemma-4-26B (LB :8022)",
+      "options": {
+        "baseURL": "http://192.168.0.110:8022/v1",
+        "apiKey": "local"
+      },
+      "models": {
+        "gemma-4-26b": {
+          "name": "Gemma-4-26B-A4B (via load balancer :8022)",
+          "limit": { "context": 131072, "output": 16384 }
+        }
+      }
+    },
+    "llm-host-qwen": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Strix Halo Qwen3.6-35B-A3B (LB :8020)",
+      "options": {
+        "baseURL": "http://192.168.0.110:8020/v1",
+        "apiKey": "local"
+      },
+      "models": {
+        "qwen36-a3b": {
+          "name": "Qwen3.6-35B-A3B (via load balancer :8020)",
+          "limit": { "context": 131072, "output": 16384 }
+        }
+      }
+    },
+    "llm-host-vibe-thinker": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Strix Halo VibeThinker-3B (llama.cpp :8041)",
+      "options": {
+        "baseURL": "http://192.168.0.110:8041/v1",
+        "apiKey": "local"
+      },
+      "models": {
+        "vibe-thinker-3b": {
+          "name": "VibeThinker-3B (llama.cpp :8041)",
+          "reasoning": true,
+          "interleaved": { "field": "reasoning_content" },
+          "limit": { "context": 32768, "output": 16384 }
+        }
+      }
+    }
+  }
+}
